@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: silicon-watch
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python scripts/render_start.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SILICON_PUBLIC
+        value: "1"
+      - key: SILICON_DATA_DIR
+        value: /var/data/silicon-watch
+    disk:
+      name: silicon-watch-data
+      mountPath: /var/data
+      sizeGB: 1

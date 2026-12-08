@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+artifacts/
+scripts/local.silicon-watch.plist
+.DS_Store
+
+dist/

@@ -1,0 +1,40 @@
+Silicon Watch — Render 部署包
+
+本包包含完整网页、Python API、CSV 下载、自动采集和打包时的真实历史数据。
+不是纯静态 HTML：需要在 Render 创建 Python Web Service。
+
+推荐部署（保留历史数据，需要付费实例与磁盘）：
+1. 解压 silicon-watch-render.zip。
+2. 将解压后的文件放到 GitHub 仓库根目录，确保 render.yaml 在根目录。
+   seed/ 是随包附带的历史数据快照和原始公开页面，也需要上传。
+3. 在 Render 中选择 New > Blueprint，连接该仓库。
+4. 检查配置及 Render 显示的费用后部署。render.yaml 使用 Starter 与 1 GB 磁盘。
+5. 打开 Render 提供的 https://…onrender.com 链接。
+
+如果手动创建 Web Service：
+Runtime: Python
+Build Command: pip install -r requirements.txt
+Start Command: python scripts/render_start.py
+Health Check Path: /api/health
+环境变量：
+  PYTHON_VERSION=3.12.8
+  SILICON_PUBLIC=1
+  SILICON_DATA_DIR=/var/data/silicon-watch
+Persistent Disk: 挂载 /var/data，容量 1 GB
+
+页面顶部“导出 CSV”可下载全部价格历史；指数和品种详情也有独立下载按钮。
+手机端也显示下载按钮。公开站点可查看和下载，不允许访客新增/删除财报或手动触发采集。
+每 6 小时自动检查来源；来源不可访问时保留历史并显示失败状态。
+首次启动会把 seed/ 复制到空磁盘，之后更新部署不会覆盖已经积累的数据。
+
+免费试用：手动创建 Free Web Service，不挂载磁盘，将 SILICON_DATA_DIR 改为 /tmp/silicon-watch。
+免费实例会休眠，且没有持久磁盘；重部署后新采集的历史可能丢失，只恢复随包快照。
+需要长期连续积累数据时使用上面的持久磁盘配置。
+
+本包已排除本机日志、备份、虚拟环境和 macOS 服务配置。
+没有替你创建云服务或产生费用，最终部署由你在 Render 完成。
+
+官方文档：
+https://render.com/docs/web-services
+https://render.com/docs/disks
+https://render.com/docs/blueprint-spec
