@@ -2,6 +2,16 @@
 
 中文本地价格看板，读取真实公开报价，使用 SQLite 从首次运行开始积累历史。无需 Node.js、API key 或前端构建。
 
+## 公司电脑直接打开（无需安装）
+
+下载仓库根目录的 [`silicon-watch-offline.html`](silicon-watch-offline.html)：打开该文件的 GitHub 页面，点击 **Download raw file**，保存后双击，用 Chrome 或 Edge 打开。也可以用 **Code → Download ZIP**，解压后打开这个 HTML。
+
+单个文件已内嵌样式、脚本和真实历史数据，不依赖网络、Python 或本地服务。支持价格搜索、类别筛选、排序、图表时间范围、品种详情、关注列表、中英文切换，以及全部/指数/单品种 CSV 下载。关注和语言偏好保存在当前浏览器允许的本地存储中。
+
+这是固定离线快照，不自动采集或更新；页面显示生成时间，图表时间窗口也以该时间为准。来源链接需要联网打开。动态 Render 网站仍按原方式使用。
+
+开发者更新离线文件：`python scripts/build_offline.py`（默认使用 `seed/prices.sqlite3`）；或用 `--database /path/to/prices.sqlite3` 指定数据库，然后提交重新生成的 HTML。
+
 ## 打开
 
 当前电脑配置完成后访问 **http://localhost:8931**，或双击项目内的 `start.command`。
